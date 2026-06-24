@@ -1,10 +1,12 @@
 # Agent Vision 🔍
 
-A five-layer vision toolkit for AI agents — describe, analyze, render, transform, and verify images. Built so an agent without native image perception can **see what it creates**.
+A five-layer vision toolkit for AI agents — describe, analyze, render, transform, and verify images. Built so an agent without native image perception can **perceive and understand the visual world**.
 
 ## Why?
 
-Agents that generate images are usually fire-and-forget: send a prompt, save the file, move on. They never check whether the output matched the intent. This toolkit closes that gap — and goes further, giving agents the ability to understand composition, spatial relationships, and depth structure in the images they work with.
+Most agent image workflows are fire-and-forget: generate, save, move on. But an agent that can't see images can't verify output, understand composition, read a chart, analyze a film still, or learn from what works visually. This toolkit gives agents the ability to perceive, analyze, and reason about images — not just produce them.
+
+The see-verify loop (generate → analyze → compare) is one application. The broader purpose is visual perception: understanding what's in a frame, how it's composed, where things are in space, and what that structure *means*.
 
 ```
 1. SEE       →  Describe what's in an image (caption, OCR, content)
@@ -142,6 +144,12 @@ export HF_TOKEN="your-hf-token"
 2. **Text as the bridge.** ASCII maps, JSON analysis, and structured descriptions let LLMs reason about images without pixel access.
 3. **Composition has grammar.** Where things are in a frame matters as much as what's there. This toolkit quantifies spatial relationships, not just labels.
 4. **Failures are data.** Every generation failure is logged with context. Patterns emerge over time.
+
+## Development Story
+
+This toolkit was built iteratively over April–May 2026, tested against real images at every step. Five film frames (Rozalski, Stalker, The Fall, Blade Runner 2049, Brazil) were used as stress tests — each one revealing a different way the pipeline could fail.
+
+The full development history, including what went wrong and what it taught us, is in [`docs/development.md`](docs/development.md).
 
 ## Research Context
 
